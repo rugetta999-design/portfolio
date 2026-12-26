@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownToLine, ArrowUpRight, Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpRight, Check, Copy, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { CV_PDF_PATH, PERSONAL, REFERENCES, UI_COPY, type Language } from '../data/portfolio';
 
 interface ContactSectionProps {
@@ -30,8 +30,10 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState(TOPICS[lang][0].subject);
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [error, setError] = useState('');
-  const [prepared, setPrepared] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const handleSelectTopic = (topicId: string, topicSubject: string) => {
     setActiveTopic(topicId);
@@ -48,45 +50,74 @@ export function ContactSection({ lang }: ContactSectionProps) {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSending) return;
+
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
 
-    if (!trimmedName || !emailValid || !trimmedMessage) {
+    if (
+      trimmedName.length < 2 ||
+      !emailValid ||
+      trimmedMessage.length < 10
+    ) {
       setError(t.validationError);
       return;
     }
 
     setError('');
-    const finalSubject =
-      subject.trim() ||
-      (lang === 'es'
-        ? `Contacto profesional — ${trimmedName}`
-        : `Professional inquiry — ${trimmedName}`);
-    const body =
-      lang === 'es'
-        ? `Hola Ángel,\n\n${trimmedMessage}\n\nSaludos,\n${trimmedName}\n${trimmedEmail}`
-        : `Hello Ángel,\n\n${trimmedMessage}\n\nBest regards,\n${trimmedName}\n${trimmedEmail}`;
+    setIsSending(true);
 
-    const mailtoUrl = `mailto:${PERSONAL.email}?subject=${encodeURIComponent(
-      finalSubject,
-    )}&body=${encodeURIComponent(body)}`;
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: subject.trim(),
+          message: trimmedMessage,
+          website,
+        }),
+      });
 
-    const link = document.createElement('a');
-    link.href = mailtoUrl;
-    link.click();
-    setPrepared(true);
+      if (response.ok) {
+        setSent(true);
+        return;
+      }
+
+      const payload = (await response.json().catch(() => null)) as
+        | { error?: string }
+        | null;
+
+      if (payload?.error === 'rate_limited') {
+        setError(t.rateLimitError);
+      } else if (payload?.error === 'not_configured') {
+        setError(t.notConfiguredError);
+      } else if (payload?.error === 'domain_restricted') {
+        setError(t.domainRestrictedError);
+      } else if (payload?.error === 'validation_error') {
+        setError(t.validationError);
+      } else {
+        setError(t.sendError);
+      }
+    } catch {
+      setError(t.sendError);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const resetForm = () => {
     setName('');
     setEmail('');
     setMessage('');
+    setWebsite('');
     setError('');
-    setPrepared(false);
+    setSent(false);
   };
 
   return (
@@ -266,7 +297,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
             </p>
 
             <AnimatePresence mode="wait">
-              {prepared ? (
+              {sent ? (
                 <motion.div
                   key="sent"
                   initial={{ opacity: 0, scale: 0.97 }}
@@ -301,6 +332,18 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   noValidate
                   className="mt-6 space-y-5"
                 >
+                  {/* Hidden honeypot field against automated spam */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-website">Website</label>
+                    <input
+                      id="contact-website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
                   {/* Interactive topic buttons */}
                   <div>
                     <p className="mb-2 text-xs font-medium text-zinc-700 dark:text-zinc-300">
@@ -409,12 +452,22 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   <div className="pt-1">
                     <motion.button
                       type="submit"
-                      whileHover={{ y: -1 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-amber-600 px-6 text-sm font-semibold text-white shadow-sm shadow-amber-600/20 transition-colors hover:bg-amber-700 sm:h-11 sm:w-auto dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400"
+                      disabled={isSending}
+                      whileHover={isSending ? undefined : { y: -1 }}
+                      whileTap={isSending ? undefined : { scale: 0.98 }}
+                      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-amber-600 px-6 text-sm font-semibold text-white shadow-sm shadow-amber-600/20 transition-colors hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-70 sm:h-11 sm:w-auto dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400"
                     >
-                      <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                      {t.submit}
+                      {isSending ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                          {t.sending}
+                        </>
+                      ) : (
+                        <>
+                          <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                          {t.submit}
+                        </>
+                      )}
                     </motion.button>
                   </div>
                 </motion.form>
