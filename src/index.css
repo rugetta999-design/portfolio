@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-amber-accent: #d97706;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.006em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d97706;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .marquee-track {
+      animation: none !important;
+    }
+  }
+}
+
+/* Blueprint dot-and-grid surface for interactive areas */
+.bg-schematic-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-schematic-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 158, 11, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.07) 1px, transparent 1px);
+}
+
+.bg-dot-canvas {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dark .bg-dot-canvas {
+  background-image: radial-gradient(rgba(250, 250, 250, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Smooth infinite marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Custom sleek range input for interactive hero turbine/signal lab */
+input[type='range'].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(161, 161, 170, 0.35);
+  outline: none;
+}
+
+input[type='range'].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #d97706;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.dark input[type='range'].lab-slider::-webkit-slider-thumb {
+  border-color: #0b0d12;
+  background: #f59e0b;
+}
+
+input[type='range'].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type='range'].lab-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #d97706;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  input[type='range'].lab-slider {
+    height: 6px;
+  }
+  input[type='range'].lab-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  input[type='range'].lab-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Custom contrast-inverting cursor on desktop devices */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor select {
+  cursor: text !important;
+}
+
+.has-custom-cursor canvas {
+  cursor: grab !important;
+}
+
+.has-custom-cursor canvas:active {
+  cursor: grabbing !important;
+}

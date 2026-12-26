@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ángel Rodríguez — Electrónica y Operaciones Industriales</title>
+    <meta
+      name="description"
+      content="Portafolio de Ángel Eduardo Rodríguez Valecillos: TSU en Electrónica, Operador de Turbina III en CORPOELEC, redes, CCTV y mantenimiento de tarjetas electrónicas."
+    />
+    <meta
+      name="keywords"
+      content="Ángel Rodríguez, TSU Electrónica, Operador de Turbina, CORPOELEC, Termozulia, PEQUIVEN, CCTV, Redes, Reparación de Tarjetas Electrónicas, San Francisco Zulia"
+    />
+    <meta name="author" content="Ángel Eduardo Rodríguez Valecillos" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_VE" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Ángel Rodríguez — Portafolio" />
+    <meta property="og:title" content="Ángel Rodríguez — Electrónica y Operaciones Industriales" />
+    <meta
+      property="og:description"
+      content="Portafolio profesional de Ángel Eduardo Rodríguez Valecillos: proyectos, experiencia en plantas industriales, electrónica aplicada y contacto directo."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ángel Rodríguez — Electrónica y Operaciones Industriales" />
+    <meta
+      name="twitter:description"
+      content="TSU en Electrónica, Operador de Turbina III en Planta Termozulia y especialista en redes, CCTV y reparación de tarjetas electrónicas."
+    />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+
+    <!-- Fonts: Bricolage Grotesque (Display), Plus Jakarta Sans (Body), JetBrains Mono (Tabular specs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ángel Eduardo Rodríguez Valecillos",
+        "alternateName": "Ángel Rodríguez",
+        "jobTitle": "Técnico Superior Universitario en Electrónica · Operador de Turbina III",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Corporación Eléctrica Nacional (CORPOELEC) — Planta Termozulia"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Instituto Universitario San Francisco de Fe y Alegría (IUSF)"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "San Francisco",
+          "addressRegion": "Zulia",
+          "addressCountry": "VE"
+        },
+        "email": "mailto:rugetta999@gmail.com",
+        "telephone": "+584121236079",
+        "knowsAbout": [
+          "Electrónica",
+          "Operación de Turbinas",
+          "Electricidad Industrial",
+          "Instalaciones Eléctricas Residenciales",
+          "Reparación de Tarjetas Electrónicas",
+          "Diseño y Análisis de Circuitos",
+          "Telecomunicaciones",
+          "Redes de Computadoras",
+          "Circuito Cerrado de Televisión (CCTV)"
+        ],
+        "description": "Técnico Superior Universitario en Electrónica y Operador de Turbina III en Planta Termozulia, con experiencia en soporte técnico, redes, CCTV y reparación de tarjetas electrónicas."
+      }
+    </script>
+
+    <!-- Prevent theme flash before hydration -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ar-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var savedLang = localStorage.getItem('ar-lang');
+          if (savedLang === 'en' || savedLang === 'es') {
+            document.documentElement.lang = savedLang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#fafafa] text-zinc-900 dark:bg-[#0b0d12] dark:text-zinc-100 antialiased selection:bg-amber-600 selection:text-white dark:selection:bg-amber-400 dark:selection:text-zinc-950">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
