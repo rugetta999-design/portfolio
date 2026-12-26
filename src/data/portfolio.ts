@@ -72,8 +72,8 @@ export const PERSONAL = {
   shortName: 'Ángel Rodríguez',
   fullName: 'Ángel Eduardo Rodríguez Valecillos',
   email: 'rugetta999@gmail.com',
-  phoneDisplay: '+58 412-123-6079',
-  phoneHref: 'tel:+584121236079',
+  phoneDisplay: '+58 414-142-2382',
+  phoneHref: 'tel:+584141422382',
   location: 'San Francisco, Zulia · Venezuela',
   locationShort: 'San Francisco, VE',
   birthYear: '2003',
@@ -124,7 +124,7 @@ export const UI_COPY = {
         { value: '2017–2026', label: 'Trayectoria técnica continua' },
         { value: 'TSU 2024', label: 'Electrónica · IUSF Fe y Alegría' },
         { value: '5', label: 'Empresas y plantas industriales' },
-        { value: '8', label: 'Cursos y diplomado certificado' },
+        { value: '9', label: 'Cursos y diplomado certificado' },
       ],
     },
     projects: {
@@ -247,7 +247,7 @@ export const UI_COPY = {
         { value: '2017–2026', label: 'Continuous technical track record' },
         { value: 'TSU 2024', label: 'Electronics · IUSF Fe y Alegría' },
         { value: '5', label: 'Companies & industrial plants' },
-        { value: '8', label: 'Certified courses & diploma' },
+        { value: '9', label: 'Certified courses & diploma' },
       ],
     },
     projects: {
@@ -771,6 +771,18 @@ export const EDUCATION: EducationItem[] = [
 
 export const COURSES: CourseItem[] = [
   {
+    id: 'urbe-ccna',
+    title: {
+      es: 'CCNA: Introducción a Redes',
+      en: 'CCNA: Introduction to Networks',
+    },
+    institution: 'URBE · Cisco',
+    duration: { es: '', en: '' },
+    date: { es: 'Septiembre 2026', en: 'September 2026' },
+    area: 'electronics',
+    areaLabel: { es: 'Electrónica y TI', en: 'Electronics & IT' },
+  },
+  {
     id: 'ind-elec',
     title: { es: 'Electricidad Industrial', en: 'Industrial Electricity' },
     institution: 'IUSF · Fundación Empresas Polar',
@@ -933,15 +945,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const REFERENCES: ReferenceItem[] = [
   {
-    name: 'Ing. Carlos Alvarez',
-    phone: '+58 414-528-2385',
-    telHref: 'tel:+584145282385',
-    note: { es: 'Referencia personal y técnica', en: 'Personal & technical reference' },
+    name: 'Royer Correa',
+    phone: '+58 424-6584931',
+    telHref: 'tel:+584246584931',
+    note: { es: 'Referencia personal', en: 'Personal reference' },
   },
   {
-    name: 'Diego Moncada',
-    phone: '+58 412-197-7625',
-    telHref: 'tel:+584121977625',
-    note: { es: 'Referencia personal', en: 'Personal reference' },
+    name: 'Ing. Michelle Vazquez',
+    phone: '+58 412-7671706',
+    telHref: 'tel:+584127671706',
+    note: { es: 'Referencia personal y técnica', en: 'Personal & technical reference' },
   },
 ];

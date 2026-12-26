@@ -7,7 +7,6 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { InteractiveBackdrop } from './components/InteractiveBackdrop';
-import { InteractiveCursor } from './components/InteractiveCursor';
 import { InteractiveMarquee } from './components/InteractiveMarquee';
 import { NameBanner } from './components/NameBanner';
 import { Navbar } from './components/Navbar';
@@ -97,9 +96,6 @@ export default function App() {
       <div className="relative min-h-screen bg-[#fafafa] text-zinc-900 transition-colors duration-200 dark:bg-[#0b0d12] dark:text-zinc-100">
         {/* Global pointer-reactive backdrop */}
         <InteractiveBackdrop isDark={isDark} />
-
-        {/* Contrast-inverting custom pointer */}
-        <InteractiveCursor />
 
         {/* Amber scroll progress hairline */}
         <motion.div

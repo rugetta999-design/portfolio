@@ -154,8 +154,12 @@ export function EducationSection({ lang }: EducationSectionProps) {
                       <span className="font-medium text-amber-700 dark:text-amber-400">
                         {course.areaLabel[lang]}
                       </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums">{course.duration[lang]}</span>
+                      {course.duration[lang] && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono tabular-nums">{course.duration[lang]}</span>
+                        </>
+                      )}
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums">{course.date[lang]}</span>
                     </div>

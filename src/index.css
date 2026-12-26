@@ -143,23 +143,3 @@ input[type='range'].lab-slider::-moz-range-thumb {
     height: 24px;
   }
 }
-
-/* Custom contrast-inverting cursor on desktop devices */
-.has-custom-cursor,
-.has-custom-cursor * {
-  cursor: none !important;
-}
-
-.has-custom-cursor input,
-.has-custom-cursor textarea,
-.has-custom-cursor select {
-  cursor: text !important;
-}
-
-.has-custom-cursor canvas {
-  cursor: grab !important;
-}
-
-.has-custom-cursor canvas:active {
-  cursor: grabbing !important;
-}
