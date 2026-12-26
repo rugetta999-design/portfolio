@@ -1,8 +1,44 @@
 import { Resend } from 'resend';
 
 const DEFAULT_RECIPIENT = 'rugetta999@gmail.com';
-const DEFAULT_SENDER = 'Portafolio Ángel Rodríguez <onboarding@resend.dev>';
+const DEFAULT_SENDER = 'Portafolio Angel Rodriguez <onboarding@resend.dev>';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function cleanEnv(value: string | undefined): string {
+  if (!value) return '';
+  return value.trim().replace(/^['"]|['"]$/g, '').trim();
+}
+
+const PUBLIC_WEBMAIL_DOMAINS = new Set([
+  'gmail.com',
+  'googlemail.com',
+  'outlook.com',
+  'hotmail.com',
+  'live.com',
+  'msn.com',
+  'yahoo.com',
+  'icloud.com',
+  'me.com',
+  'proton.me',
+  'protonmail.com',
+]);
+
+function resolveSenderAddress(rawFrom: string): string {
+  const cleaned = cleanEnv(rawFrom);
+  if (!cleaned) return DEFAULT_SENDER;
+  const emailMatch =
+    cleaned.match(/<([^>]+)>/) || cleaned.match(/([^\s<>]+@[^\s<>]+)/);
+  const addr = emailMatch ? emailMatch[1].trim().toLowerCase() : '';
+  const domain = addr.includes('@') ? addr.split('@')[1] : '';
+  if (!domain || PUBLIC_WEBMAIL_DOMAINS.has(domain)) {
+    return DEFAULT_SENDER;
+  }
+  return cleaned;
+}
+
+function redactSecrets(text: string): string {
+  return text.replace(/\bre_[A-Za-z0-9_]+\b/g, '[redacted]');
+}
 
 // Lightweight in-memory rate limiting per client IP (5 requests / 10 minutes)
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -183,14 +219,14 @@ export default async function handler(
     return;
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const apiKey = cleanEnv(process.env.RESEND_API_KEY);
   if (!apiKey) {
     res.status(503).json({ error: 'not_configured' });
     return;
   }
 
-  const fromAddress = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_SENDER;
-  const toAddress = process.env.CONTACT_TO_EMAIL?.trim() || DEFAULT_RECIPIENT;
+  const fromAddress = resolveSenderAddress(process.env.RESEND_FROM_EMAIL || '');
+  const toAddress = cleanEnv(process.env.CONTACT_TO_EMAIL) || DEFAULT_RECIPIENT;
 
   try {
     const resend = new Resend(apiKey);
@@ -205,22 +241,48 @@ export default async function handler(
 
     if (result.error) {
       const errName = result.error.name || 'unknown';
-      const errMsg = result.error.message || '';
-      console.error('Resend API returned error:', errName, errMsg);
-      const isDomainRestriction =
-        /verify a domain|only send testing emails/i.test(errMsg);
-      res.status(502).json({
-        error: isDomainRestriction ? 'domain_restricted' : 'send_failed',
-      });
+      const errMsg = redactSecrets(result.error.message || '');
+      const statusCode =
+        'statusCode' in result.error && typeof result.error.statusCode === 'number'
+          ? result.error.statusCode
+          : 502;
+      console.error('Resend API returned error:', errName, statusCode, errMsg);
+
+      if (
+        errName === 'invalid_api_key' ||
+        /api key is invalid|invalid api key|unauthorized/i.test(errMsg) ||
+        statusCode === 401
+      ) {
+        res.status(502).json({ error: 'invalid_api_key' });
+        return;
+      }
+
+      if (
+        /only send testing emails|verify a domain/i.test(errMsg) ||
+        statusCode === 403
+      ) {
+        res.status(502).json({ error: 'domain_restricted', detail: errMsg });
+        return;
+      }
+
+      if (/from field|invalid.*from|domain is not verified/i.test(errMsg)) {
+        res.status(502).json({ error: 'invalid_from', detail: errMsg });
+        return;
+      }
+
+      if (statusCode === 429 || errName === 'rate_limit_exceeded') {
+        res.status(429).json({ error: 'rate_limited' });
+        return;
+      }
+
+      res.status(502).json({ error: 'send_failed', code: errName });
       return;
     }
 
     res.status(200).json({ ok: true });
   } catch (err) {
-    console.error(
-      'Failed to send contact email via Resend:',
-      err instanceof Error ? err.message : 'unknown',
-    );
+    const msg = redactSecrets(err instanceof Error ? err.message : 'unknown');
+    console.error('Failed to send contact email via Resend:', msg);
     res.status(502).json({ error: 'send_failed' });
   }
 }

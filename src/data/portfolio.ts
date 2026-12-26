@@ -206,7 +206,9 @@ export const UI_COPY = {
       validationError: 'Completa tu nombre (mínimo 2 caracteres), un correo válido y un mensaje (mínimo 10 caracteres).',
       rateLimitError: 'Has enviado varios mensajes seguidos. Espera unos minutos antes de volver a intentar.',
       notConfiguredError: 'El servicio de envío aún no está configurado en el servidor. Agrega RESEND_API_KEY en Ajustes → Secrets para enviar correos directo desde la aplicación.',
-      domainRestrictedError: 'Resend está en modo de prueba y solo permite enviar correos al titular de la cuenta hasta verificar un dominio propio y configurar RESEND_FROM_EMAIL.',
+      invalidApiKeyError: 'La clave RESEND_API_KEY no es válida o fue rechazada por Resend. Revísala y vuelve a desplegar.',
+      invalidFromError: 'La dirección RESEND_FROM_EMAIL no es válida o su dominio aún no está verificado en Resend.',
+      domainRestrictedError: 'Resend está en modo de prueba y solo permite enviar correos al titular de la cuenta de Resend. Usa ese correo en CONTACT_TO_EMAIL o verifica un dominio propio con RESEND_FROM_EMAIL.',
       sendError: 'No se pudo enviar el mensaje en este momento. Intenta de nuevo o escribe a rugetta999@gmail.com.',
       sentTitle: 'Mensaje enviado correctamente',
       sentText:
@@ -327,7 +329,9 @@ export const UI_COPY = {
       validationError: 'Please enter your name (at least 2 characters), a valid email, and a message (at least 10 characters).',
       rateLimitError: 'Too many messages sent recently. Please wait a few minutes before trying again.',
       notConfiguredError: 'Email delivery is not configured on the server yet. Add RESEND_API_KEY in Settings → Secrets to send emails directly from the app.',
-      domainRestrictedError: 'Resend is in testing mode and only delivers to your account email until a custom domain is verified and RESEND_FROM_EMAIL is set.',
+      invalidApiKeyError: 'The configured RESEND_API_KEY was rejected by Resend. Please verify it and redeploy.',
+      invalidFromError: 'The RESEND_FROM_EMAIL address is invalid or its domain is not verified in Resend yet.',
+      domainRestrictedError: 'Resend is in testing mode and only delivers to your Resend account email. Set CONTACT_TO_EMAIL to that address or verify a custom domain with RESEND_FROM_EMAIL.',
       sendError: 'Could not send your message right now. Please try again or email rugetta999@gmail.com.',
       sentTitle: 'Message sent successfully',
       sentText:

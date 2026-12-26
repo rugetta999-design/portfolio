@@ -97,6 +97,10 @@ export function ContactSection({ lang }: ContactSectionProps) {
         setError(t.rateLimitError);
       } else if (payload?.error === 'not_configured') {
         setError(t.notConfiguredError);
+      } else if (payload?.error === 'invalid_api_key') {
+        setError(t.invalidApiKeyError);
+      } else if (payload?.error === 'invalid_from') {
+        setError(t.invalidFromError);
       } else if (payload?.error === 'domain_restricted') {
         setError(t.domainRestrictedError);
       } else if (payload?.error === 'validation_error') {
